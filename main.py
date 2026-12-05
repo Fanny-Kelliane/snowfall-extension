@@ -1,43 +1,35 @@
+import pygame
 from engine.simulation import Simulation
+from engine.renderer import Renderer
 from pprint import pprint
+
+WINDOW_WIDTH = 1000
+WINDOW_HEIGHT = 700
+PARTICLE_COUNT = 250
+TARGET_FPS = 60
 
 def main ():
 
-    simulation = Simulation(width = 800, height = 600, count = 100, wind = 10.0, speed=1.0)
-    print("Initial simulation")
-    pprint(simulation.get_statistics())
+    simulation = Simulation(width = WINDOW_WIDTH, height = WINDOW_HEIGHT, count = PARTICLE_COUNT, wind = 10.0, speed=1.0)
+    renderer = Renderer(width=WINDOW_HEIGHT,height=WINDOW_HEIGHT, title= "Snowfall - Physics Engine")
+    clock = pygame.time.Clock()
+    running = True
 
-    fps = 60
-    duration = 5
-    dt = 1 / fps
+    try:
+        while running:
+            dt = clock.tick(TARGET_FPS) / 1000.0
+            dt = min(dt,0.05)
 
-    for frame in range(fps * duration):
-        simulation.update(dt)
-        if (frame + 1) % fps ==0:
-            print("\n simulation update")
-            pprint(simulation.get_statistics())
-
-    simulation.set_particle_count(200)
-    print("\n increased intensity")
-    pprint(simulation.get_statistics())
-
-    simulation.pause()
-    simulation.update(1)
-    print("\n paused")
-    pprint(simulation.get_statistics())
-
-    simulation.resume()
-    simulation.update(1)
-    print("\nresumed")
-    pprint(simulation.get_statistics())
-
-    simulation.resize(1920,1080)
-    print("\nresized")
-    pprint(simulation.get_statistics())
-
-    simulation.reset()
-    print("\nreset")
-    pprint(simulation.get_statistics())
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    running = False
+            if not running:
+                break
+            
+            simulation.update(dt)
+            renderer.render(simulation)
+    finally:
+        pygame.quit()
 
 
 if __name__ =="__main__":
