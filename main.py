@@ -1,9 +1,9 @@
-from engine.particle import Snowflake
+from engine.simulation import Simulation
 from pprint import pprint
 
 def main ():
 
-    simulation = simulation(width = 800, height = 600, count = 100, wind = 10.0, speed=1.0)
+    simulation = Simulation(width = 800, height = 600, count = 100, wind = 10.0, speed=1.0)
     print("Initial simulation")
     pprint(simulation.get_statistics())
 
@@ -24,6 +24,7 @@ def main ():
     simulation.pause()
     simulation.update(1)
     print("\n paused")
+    pprint(simulation.get_statistics())
 
     simulation.resume()
     simulation.update(1)
@@ -36,7 +37,7 @@ def main ():
 
     simulation.reset()
     print("\nreset")
-    pprint(simulation.get_statistics)
+    pprint(simulation.get_statistics())
 
 
 if __name__ =="__main__":

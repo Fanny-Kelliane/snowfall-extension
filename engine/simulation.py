@@ -1,8 +1,6 @@
 from .particle import Snowflake
 
 class Simulation:
-
-    @classmethod
     def __init__(self, width:int, height: int, count: int = 100, wind : float =0.0, speed: float =1.0):
         # here, I'm sorta validating the environmental parameters
         if width <= 0 or height <= 0:
@@ -21,6 +19,7 @@ class Simulation:
         self.elapsed_time = 0.0
 
         self.particles : list[Snowflake] = []
+        self.set_particle_count(count)
 
     def set_particle_count(self,count :int):
         if count < 0:
@@ -62,8 +61,11 @@ class Simulation:
         scale_y = height / self.height
 
         for particle in self.particles:
-            self.particle.x *= scale_x
-            self.particle.y *= scale_y
+            particle.x *= scale_x
+            particle.y *= scale_y
+
+        self.width = width
+        self.height = height
 
     def reset(self):
         count = len(self.particles)
