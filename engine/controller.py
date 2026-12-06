@@ -26,6 +26,11 @@ class Controller:
     def adjust_intensity(self, amount: int):
         current_count = len(self.simulation.particles)
         new_count = self.clamp(current_count + amount, self.MIN_PARTICLES, self.MAX_PARTICLES)
+        self.simulation.set_particle_count(new_count)
+
+    def adjust_wind(self,amount: float):
+        self.simulation.wind = self.clamp(self.simulation.wind + amount, self.MIN_WIND, self.MAX_WIND)
+
 
     def adjust_speed(self, amount : float):
         self.simulation.speed = self.clamp(self.simulation.speed + amount, self.MIN_SPEED, self.MAX_SPEED)
@@ -40,7 +45,7 @@ class Controller:
         elif key == pygame.K_RIGHT:
             self.adjust_wind(self.WIND_STEP)
         elif key == pygame.K_LEFT:
-            self.adjusst_wind(-self.WIND_STEP)
+            self.adjust_wind(-self.WIND_STEP)
         elif key in (pygame.K_PLUS,pygame.K_EQUALS,pygame.K_KP_PLUS):
             self.adjust_speed(self.SPEED_STEP)
         elif key in (pygame.K_MINUS,pygame.K_KP_MINUS):
