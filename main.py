@@ -2,7 +2,6 @@ import pygame
 from engine.simulation import Simulation
 from engine.renderer import Renderer
 from engine.controller import Controller
-from pprint import pprint
 
 WINDOW_WIDTH = 1000
 WINDOW_HEIGHT = 700
@@ -13,7 +12,7 @@ def main ():
 
     simulation = Simulation(width = WINDOW_WIDTH, height = WINDOW_HEIGHT, count = PARTICLE_COUNT, wind = 10.0, speed=1.0)
     controller = Controller(simulation)
-    renderer = Renderer(width=WINDOW_HEIGHT,height=WINDOW_HEIGHT, title= "Snowfall - Physics Engine")
+    renderer = Renderer(width=WINDOW_WIDTH,height=WINDOW_HEIGHT, title= "Snowfall - Physics Engine")
     clock = pygame.time.Clock()
 
     try:
@@ -23,6 +22,11 @@ def main ():
 
             for event in pygame.event.get():
                 controller.handle_event(event)
+                if event.type == pygame.VIDEORESIZE:
+                    width, height = renderer.screen.get_size()
+                    if width > 0 and height > 0:
+                        simulation.resize(width,height)
+                        renderer.resize(width,height)
             if not controller.running:
                 break
             

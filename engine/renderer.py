@@ -44,3 +44,11 @@ class Renderer:
         self.clear()
         self.draw_particles(simulation)
         self.present()
+
+    def resize(self, width: int, height: int):
+        if width <= 0 or height <= 0:
+            return
+        self.width = width
+        self.height = height
+        self.screen = pygame.display.get_surface()
+        self.particle_surface = pygame.Surface((width,height),pygame.SRCALPHA)
