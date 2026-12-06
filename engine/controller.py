@@ -1,13 +1,11 @@
 import pygame
 from .simulation import Simulation
+from .density import DensityManager
 
 class Controller:
     PARTICLE_STEP = 50
     WIND_STEP = 10.0
     SPEED_STEP = 0.25
-
-    MIN_PARTICLES = 0
-    MAX_PARTICLES = 2000
 
     MIN_WIND = -100.0
     MAX_WIND = 100.0
@@ -15,8 +13,9 @@ class Controller:
     MIN_SPEED = 0.25
     MAX_SPEED = 5.0
 
-    def __init__(self,simulation: Simulation):
+    def __init__(self,simulation: Simulation, density_manager: DensityManager):
         self.simulation = simulation
+        self.density_manager = density_manager
         self.running = True
 
     @staticmethod
@@ -24,9 +23,7 @@ class Controller:
         return max(minimum, min(maximum,value))
 
     def adjust_intensity(self, amount: int):
-        current_count = len(self.simulation.particles)
-        new_count = self.clamp(current_count + amount, self.MIN_PARTICLES, self.MAX_PARTICLES)
-        self.simulation.set_particle_count(new_count)
+        self.density_manager.adjust_intensity(amount)
 
     def adjust_wind(self,amount: float):
         self.simulation.wind = self.clamp(self.simulation.wind + amount, self.MIN_WIND, self.MAX_WIND)
