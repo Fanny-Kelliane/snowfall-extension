@@ -21,7 +21,7 @@ class Renderer:
 
     def clear(self):
         self.screen.fill(self.background_color)
-        self.particle_surface.fill((0,0,0))
+        self.particle_surface.fill((0,0,0,0))
 
     def draw_particles(self, simulation: Simulation):
         for particle in simulation.particles:
