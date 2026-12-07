@@ -1,7 +1,7 @@
 from .particle import Snowflake
 
 class Simulation:
-    def __init__(self, width:int, height: int, count: int = 100, wind : float =0.0, speed: float =1.0):
+    def __init__(self, width:int, height: int, count: int = 100, wind : float =0.0, speed: float =1.0, min_radius: float = 1.0, max_radius: float = 4.0):
         # here, I'm sorta validating the environmental parameters
         if width <= 0 or height <= 0:
             raise ValueError("Invalid dimensions")
@@ -9,11 +9,16 @@ class Simulation:
             raise ValueError("Invalid particle count")
         if speed < 0:
             raise ValueError("Invalid speed")
+        if min_radius <= 0 or max_radius < min_radius:
+            raise ValueError ("Invalidn radius radius range")
 
         self.width = width
         self.height = height
         self.wind = wind
         self.speed = speed
+
+        self.min_radius = min_radius
+        self.max_radius = max_radius
 
         self.paused = False
         self.elapsed_time = 0.0
@@ -28,7 +33,7 @@ class Simulation:
         if count > current_count:
             difference = count - current_count
             for _ in range(difference):
-                particle = Snowflake.create(self.width, self.height)
+                particle = Snowflake.create(width=self.width, height=self.height, min_radius=self.min_radius, max_radius= self.max_radius)
                 self.particles.append(particle)
 
         elif count < current_count:
