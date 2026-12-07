@@ -32,7 +32,8 @@ class HUD:
         return [
             ("FPS", f"{fps:.1f}"),
             ("Frame time", f"{frame_time:.2f} ms"),
-            ("Particles", str(density_manager.intensity)),
+            ("Particles", str(len(density_manager.intensity))),
+            ("Intensity", str((density_manager.intensity))),
             ("wind", f"{simulation.wind:.1f} px/s"),
             ("Speed", f"{simulation.speed:.2f}x"),
             ("Viewport", f"{simulation.width} x {simulation.height}"),
@@ -46,7 +47,7 @@ class HUD:
         metrics = self.get_metrics(simulation, density_manager,clock)
         panel_height = (95 + len(metrics) * self.LINE_HEIGHT)
 
-        panel = pygame.Surface(self.PANEL_WIDTH, panel_height, pygame.SRCALPHA)
+        panel = pygame.Surface((self.PANEL_WIDTH, panel_height), pygame.SRCALPHA)
 
         pygame.draw.rect(panel, self.BACKGROUND_COLOR,panel.get_rect(), border_radius=10)
         pygame.draw.rect(panel, self.BORDER_COLOR, panel.get_rect(), width=1, border_radius= 10)
@@ -77,7 +78,7 @@ class HUD:
 
         if simulation.paused:
             status = "PAUSED"
-            status_color = self.SUCCESS_COLOR
+            status_color = self.WARNING_COLOR
 
         else:
             status = "RUNNING"

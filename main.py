@@ -3,6 +3,7 @@ from engine.simulation import Simulation
 from engine.renderer import Renderer
 from engine.controller import Controller
 from engine.density import DensityManager
+from engine.hud import HUD
 
 WINDOW_WIDTH = 1000
 WINDOW_HEIGHT = 700
@@ -13,8 +14,9 @@ def main ():
 
     simulation = Simulation(width = WINDOW_WIDTH, height = WINDOW_HEIGHT, count = PARTICLE_COUNT, wind = 10.0, speed=1.0)
     density_manager = DensityManager(simulation=simulation,intensity= PARTICLE_COUNT)
-    controller = Controller(simulation)
     renderer = Renderer(width=WINDOW_WIDTH,height=WINDOW_HEIGHT, title= "Snowfall - Physics Engine")
+    hud = HUD()
+    controller = Controller(simulation, density_manager, hud)
     clock = pygame.time.Clock()
 
     try:
@@ -34,7 +36,7 @@ def main ():
                 break
             
             simulation.update(dt)
-            renderer.render(simulation)
+            renderer.render(simulation = simulation, density_manager = density_manager, hud = hud, clock = clock)
     finally:
         pygame.quit() 
 

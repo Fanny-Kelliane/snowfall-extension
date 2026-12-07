@@ -2,6 +2,8 @@
 
 import pygame
 from .simulation import Simulation
+from .hud import HUD
+from .density import DensityManager
 
 class Renderer:
     def __init__(self, width:int, height:int, title: str = "Snowfall"):
@@ -16,8 +18,6 @@ class Renderer:
         self.snow_color = (255,255,255)
 
         self.particle_surface = pygame.Surface((width,height),pygame.SRCALPHA) 
-
-        self.font = pygame.font.Font(None,22)
 
     def clear(self):
         self.screen.fill(self.background_color)
@@ -40,9 +40,11 @@ class Renderer:
     def present(self):
         pygame.display.flip()
 
-    def render(self, simulation: Simulation):
+    def render(self, simulation: Simulation, density_manager : DensityManager, hud : HUD, clock: pygame.time.Clock):
         self.clear()
         self.draw_particles(simulation)
+
+        hud.draw(screen=self.screen, simulation=simulation,density_manager=density_manager,clock=clock)
         self.present()
 
     def resize(self, width: int, height: int):
