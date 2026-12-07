@@ -32,8 +32,8 @@ class HUD:
         return [
             ("FPS", f"{fps:.1f}"),
             ("Frame time", f"{frame_time:.2f} ms"),
-            ("Particles", str(len(density_manager.intensity))),
-            ("Intensity", str((density_manager.intensity))),
+            ("Particles", str(len(simulation.particles))),
+            ("Intensity", str(density_manager.intensity)),
             ("wind", f"{simulation.wind:.1f} px/s"),
             ("Speed", f"{simulation.speed:.2f}x"),
             ("Viewport", f"{simulation.width} x {simulation.height}"),
