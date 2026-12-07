@@ -1,6 +1,7 @@
 import pygame
 from .simulation import Simulation
 from .density import DensityManager
+from .hud import HUD
 
 class Controller:
     PARTICLE_STEP = 50
@@ -13,9 +14,10 @@ class Controller:
     MIN_SPEED = 0.25
     MAX_SPEED = 5.0
 
-    def __init__(self,simulation: Simulation, density_manager: DensityManager):
+    def __init__(self,simulation: Simulation, density_manager: DensityManager, hud : HUD):
         self.simulation = simulation
         self.density_manager = density_manager
+        self.hud = hud
         self.running = True
 
     @staticmethod
@@ -53,6 +55,8 @@ class Controller:
             self.simulation.wind = 0.0
         elif key == pygame.K_ESCAPE:
             self.running = False
+        elif key == pygame.K_h:
+            self.hud.toggle()
 
     def handle_event(self, event: pygame.event.Event):
         if event.type == pygame.QUIT:
