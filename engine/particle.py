@@ -13,11 +13,19 @@ class Snowflake:
     drift : float
 
     @classmethod
-    def create(cls, width: int, height: int):
+    def create(cls, width: int, height: int, min_radius: float = 1.0, max_radius: float = 4.0):
+        if width <= 0 or height <= 0:
+            raise ValueError("Invalid dimensions")
+
+        if min_radius <= 0:
+            raise ValueError("Minimum radius must be positive")
+
+        if max_radius < min_radius:
+            raise ValueError("Maxmum radius cannot be smaller than minimum raadius")
         return cls(
             x = random.uniform(0, width),
             y = random.uniform(0, height),
-            radius = random.uniform(1,4),
+            radius = random.uniform(min_radius, max_radius),
             velocity = random.uniform(20,80),
             opacity = random.uniform(0.3,1.0),
             drift = random.uniform(-10,10)
