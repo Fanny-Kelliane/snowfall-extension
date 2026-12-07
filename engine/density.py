@@ -7,16 +7,20 @@ class DensityManager:
     MIN_PARTICLES = 0
     MAX_PARTICLES = 2000
 
-    def __init__(self, simulation: Simulation, intensity: int = 250):
+    def __init__(self, simulation: Simulation, intensity: int = 250, max_particles: int = 2000):
+
+        if not 1 <= max_particles <= self.MAX_PARTICLES:
+             raise ValueError("Invalid maximum particle count")
+         
         self.simulation = simulation
+        self.max_particles = max_particles
         self.intensity = self.clamp(intensity)
 
         self.reference_area = (self.REFERENCE_WIDTH * self.REFERENCE_HEIGHT)
         self.apply()
 
-    @classmethod 
-    def clamp(cls, count: int):
-        return max(cls.MIN_PARTICLES, min(cls.MAX_PARTICLES,count))
+    def clamp(self, count: int):
+        return max(self.MIN_PARTICLES, min(self.max_particles,count))
 
     def calculate_count(self, width: int, height: int):
         if width <= 0 or height <= 0:
