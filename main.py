@@ -36,7 +36,7 @@ def main ():
             simulation.update(dt)
             renderer.render(simulation)
     finally:
-        pygame.quit()
+        pygame.quit() 
 
 
 if __name__ =="__main__":
