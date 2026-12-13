@@ -6,7 +6,7 @@ from .hud import HUD
 from .density import DensityManager
 
 class Renderer:
-    def __init__(self, width:int, height:int, title: str = "Snowfall"):
+    def __init__(self, width:int, height:int, title: str = "Snowfall", snow_color: tuple = (255,255,255), background_color: tuple = (9,9,35)):
         pygame.init()
         self.screen = pygame.display.set_mode((width,height),pygame.RESIZABLE)
         pygame.display.set_caption(title)
@@ -14,8 +14,8 @@ class Renderer:
         self.width = width
         self.height = height
 
-        self.background_color = (9,9,35)
-        self.snow_color = (255,255,255)
+        self.background_color = background_color
+        self.snow_color = snow_color
 
         self.particle_surface = pygame.Surface((width,height),pygame.SRCALPHA) 
 

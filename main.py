@@ -14,7 +14,7 @@ def main ():
 
     simulation = Simulation(width = WINDOW_WIDTH, height = WINDOW_HEIGHT, count = PARTICLE_COUNT, wind = 10.0, speed=1.0)
     density_manager = DensityManager(simulation=simulation,intensity= PARTICLE_COUNT)
-    renderer = Renderer(width=WINDOW_WIDTH,height=WINDOW_HEIGHT, title= "Snowfall - Physics Engine")
+    renderer = Renderer(width=WINDOW_WIDTH,height=WINDOW_HEIGHT, title= "Snowfall - Physics Engine", snow_color= (255,100,150), background_color= (0,0,0))
     hud = HUD()
     controller = Controller(simulation, density_manager, hud)
     clock = pygame.time.Clock()
