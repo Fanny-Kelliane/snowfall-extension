@@ -16,8 +16,8 @@ class HUD:
     SUCCESS_COLOR = (74,222,128)
     WARNING_COLOR = (250, 204,21)
 
-    def __init__(self):
-        self.visible = True
+    def __init__(self, visible: bool = True):
+        self.visible = visible
         self.title_font = pygame.font.SysFont("monospace", 18, bold = True)
         self.body_font = pygame.font.SysFont("monospace", 14)
         self.small_font = pygame.font.SysFont("monospace", 12)
