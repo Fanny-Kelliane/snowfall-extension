@@ -21,7 +21,7 @@ class Snowflake:
             raise ValueError("Minimum radius must be positive")
 
         if max_radius < min_radius:
-            raise ValueError("Maxmum radius cannot be smaller than minimum raadius")
+            raise ValueError("Maxmum radius cannot be smaller than minimum radius")
         return cls(
             x = random.uniform(0, width),
             y = random.uniform(0, height),

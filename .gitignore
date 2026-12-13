@@ -5,8 +5,10 @@
 __pycache__/
 *.pyc
 
+.pytest_cache/
+
 # macOS system files
 .DS_store
-
+dist/
 *.json.bak
 .snowfall-*.tmp
