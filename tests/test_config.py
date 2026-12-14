@@ -219,3 +219,9 @@ def test_reset_configuration(config_manager):
     restored = config_manager.reset()
     assert restored == SnowfallConfig()
     assert config_manager.load() == SnowfallConfig()
+
+def test_missing_file_creates_defaults(config_manager):
+    assert not config_manager.path.exists()
+    config = config_manager.path.exists()
+    assert config ==  SnowfallConfig()
+    assert config_manager.path.exists()
