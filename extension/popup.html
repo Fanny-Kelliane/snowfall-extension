@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name = "viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Snowfall</title>
+    <link rel="stylesheet" href="popup.css">  
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header class="app-header">
+            <div class ="brand">
+                <span
+                    class = "brand-icon"
+                    aria-hidden="true"
+                >❄</span>
+                <div class="brand-text">
+                    <h1>Snowfall</h1>
+                    <p>Make the web a little magical.</p>
+                </div>
+            </div>
+                <span 
+                    id="statusBadge"
+                    class="status-badge"
+                    role="status"
+                >
+                    Loading
+                </span>
+        </header>
+
+        <section
+            class = "section master-section"
+            aria-label="Snowfall activation"
+        >
+            <label class="switch-row">
+                <div class="control-description">
+                    <span class="control-title">
+                        Enable snowfall
+                    </span>
+                    <span class="control-title">
+                        Enbale snowfall
+                    </span>
+                    <span class="control-hint">
+                        Display snow on supported websites.
+                    </span>
+                </div>
+                <input
+                    type ="checkbox"
+                    id="enabledToggle"
+                    class="switch-input"
+                    role="switch"
+                >
+                <span
+                    class="switch-track"
+                    aria-hidden="true"
+                ></span>
+            </label>      
+        </section>
+
+        <section
+            class="section"
+            aria-labelledby="presetsHeading"
+        >
+            <h2 id="presetsHeading">
+                Atmosphere
+            </h2>
+            <div class="preset-grid">
+                <button
+                    type="button"
+                    class="preset-button"
+                    data-preset="gentle"
+                    aria-pressed="false"
+                >
+                    <span
+                    class="preset-icon"
+                    aria-hidden="true"
+                    >☁</span>
+                    <span>Gentle</span>
+                </button>
+                <button
+                    type="button"
+                    class="preset-button"
+                    data-preset="classic"
+                    aria-pressed="false"
+                >
+                    <span
+                        class="preset-icon"
+                        aria-hidden="false"
+                    >❄</span>
+                    <span>Classic</span>
+                </button>
+                <button
+                    type="button"
+                    class="preset-button"
+                    data-preset="blizzard"
+                    aria-pressed="false"
+                >
+                    <span
+                        class="preset-icon"
+                        aria-hidden="true"
+                    >≋</span>
+                    <span>Blizzard</span>
+                </button>
+                <button
+                    type="button"
+                    class="preset-button"
+                    data-preset="magical"
+                    aria-pressed="false"
+                >
+                    <span
+                        class="preset-icon"
+                        aria-hidden="true"
+                    >✧</span>
+                    <span>Magical</span>
+                </button>
+            </div>
+        </section>
+
+        <section
+            class="section"
+            aria-labelledby="customizeHeading"
+        >
+            <h2 id="customizeHeading">
+                Customize
+            </h2>
+            <div class="slider-control">
+                <div class="control-header">
+                    <label for="intensity">
+                        intensity
+                    </label>
+                    <output
+                        id="intensityValue"
+                        for="intensity"
+                    >250</output>
+                </div>
+                <input
+                    type="range"
+                    id="intensity"
+                    min="0"
+                    max="2000"
+                    step="10"
+                    value="250"
+                >
+                <div class="range-labels">
+                    <span>Light</span>
+                    <span>Heavy</span>
+                </div>
+            </div>
+            <div class="slider-control">
+                <div class="control-header">
+                    <label for="speed">
+                        Speed
+                     </label>
+                     <output
+                        id="speedValue"
+                        for="speed"
+                    >1.0x</output>
+                </div>
+                <input
+                    type="range"
+                    id="speed"
+                    min="0.25"
+                    max="5"
+                    step="0.25"
+                    value="1"
+                >
+                <div class="range-labels">
+                    <span>Slow</span>
+                    <span>Fast</span>
+                </div>
+            </div>
+            <div class="slider-control">
+                <div class="control-header">
+                    <label for="wind">
+                        Wind
+                    </label>
+                    <output
+                        id="windValue"
+                        for="wind"
+                    >10</output>
+                </div>
+                <input
+                    type="range"
+                    id="wind"
+                    min="-100"
+                    max="100"
+                    step="5"
+                    value="10"
+                >
+                <div class="range-labels">
+                    <span>Left</span>
+                    <span>Right</span>
+                </div>
+            </div>
+            <div class="slider-control">
+                <div class="control-header">
+                    <label for="minRadius">
+                        Minimum flake size
+                    </label>
+                    <output
+                        id="minRadiusValue"
+                        for="minRadius"
+                    >1 px</output>
+                </div>
+                <input
+                    type="range"
+                    id="minRadius"
+                    min="0.5"
+                    max="20"
+                    step="0.5"
+                    value="1"
+                >
+            </div>
+            <div class="slider-control">
+                <div class="control-header">
+                    <label for="maxRadius">
+                        Maximum flake size
+                    </label>
+                    <output
+                        id="maxRadiusValue"
+                        for="maxRadius"
+                    >4 px</output>
+                </div>
+                <input
+                    type="range"
+                    id="maxRadius"
+                    min="0.5"
+                    max="20"
+                    step="0.5"
+                    value="4"
+                >
+            </div>
+            <div class="color-control">
+                <label for="snowColor">
+                    Snow Color
+                </label>
+                <div class="color-picker-group">
+                    <output
+                        id="snowColorValue"
+                        for="snowColor"
+                    >#FFFFFF</output>
+                    <input
+                        type="color"
+                        id="snowColor"
+                        value="#ffffff"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section"
+            aria-labelledby="websiteHeading"
+        >
+            <h2 id="websiteHeading">
+                Website
+            </h2>
+            <div class="website-card">
+                <span class="website-label">
+                    Current website
+                </span>
+                <span id="currentDomain">
+                    Detecting website...
+                </span>
+                <button
+                    type="button"
+                    id="excludeDomainButton"
+                    class="secondary-button"
+                    disabled
+                >
+                    Exclude this website
+                </button>
+            </div>
+        </section>
+
+        <details
+            id="advancedSettings"
+            class="section advanced-section"
+        >
+            <summary>
+                Advanced settings
+            </summary>
+            <div class="advanced-content">
+                <div class="slider-control">
+                    <div class="control-header">
+                        <label for="targetFps">
+                            Target frame rate
+                        </label>
+                        <output
+                            id="targetFpsValue"
+                            for="targetFps"
+                        >60 FPS</output>
+                    </div>
+                    <input
+                        type="range"
+                        id="targetFps"
+                        min="15"
+                        max="120"
+                        step="1"
+                        value="60"
+                    >
+                </div>
+                <div class="slider-control">
+                    <div class="control-header">
+                        <label for="maxParticles">
+                            Particle limit
+                        </label>
+                        <output
+                            id="maxParticlesValue"
+                            for="maxParticles"
+                        >2000</output>
+                    </div>
+                    <input
+                        type="range"
+                        id="maxParticles"
+                        min="1"
+                        max="2000"
+                        step="1"
+                        value="2000"
+                    >
+                </div>
+                    <label class="switch-row">
+                        <div class="control-description">
+                            <span class="control-title">
+                                Respect reduced motion
+                            </span>
+                            <span class="control-hint">
+                                Follow system accessibility settings
+                            </span>
+                        </div>
+                        <input 
+                            type="checkbox"
+                            id="reducedMotionToggle"
+                            class="switch-input"
+                            role="switch"
+                            checked
+                        >
+                        <span
+                            class="switch-track"
+                            aria-hidden="true"
+                        ></span>
+                    </label>
+                    <div class="excluded-domains">
+                        <h3>Excluded websites</h3>
+                        <form id="domainForm">
+                            <label
+                                for="domainInput"
+                                class="sr-only"
+                            >
+                                Website domain
+                            </label>
+                            <input 
+                                type="text"
+                                id="domainInput"
+                                placeholder="example.com"
+                                maxlength="253"
+                                autocomplete="off"
+                                required
+                            >
+                            <button
+                                type="submit"
+                                class="secondary-button"
+                            >   
+                                Add
+                            </button>
+                        </form>
+                        <ul
+                            id="excludedDomainsList"
+                            class="domain-list"
+                        ></ul>
+                        <p 
+                            id="emptyDomainsMessage"
+                            class="control-hint"
+                        >
+                            No excluded websites.
+                        </p>
+                </div>
+            </div>
+        </details>
+
+        <div 
+            id="feedbackMessage"
+            class="feedback-message"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+        <section class="section reset-section">
+            <button
+                type="button"
+                id="resetButton"
+                class="reset-button"
+            >Reset to defaults</button>
+        </section>
+        <footer class="app-footer">
+            <span>SNOWFALL</span>
+            <span id="versionLabel">v0.1.0</span>
+        </footer>
+    </main>
+
+    <script src="defaults.js"></script>
+    <script src="popup.js"></script>
+
+</body>
+</html>
