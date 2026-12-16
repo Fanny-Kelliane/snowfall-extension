@@ -143,7 +143,7 @@ test("removes surrounding whitespace", () => {
     assert.equal(Config.normalizeDomain("   example.com   "), "example.com");
 });
 
-test("extracts domains from complete URLS", () => {
+test("extracts domains from complete URLs", () => {
     assert.equal(Config.normalizeDomain("https://example.com/products?id=1"), "example.com");
 });
 
@@ -228,17 +228,17 @@ test("applying a preset does not mutate its input", () =>{
     assert.equal(original.speed,1);
 });
 
-
-
 test("clamps values above the maximum", () => {
-    assert.equal(Config.clamp(150, 0, 100), 100);
+    assert.equal(Config.clamp(100, 0, 50), 50);
 });
 
 
-test("preserves disabled snowfall", () => {
+test("preserves valid disabled boolean settings", () => {
     const config = Config.normalizeConfig({
-        enabled: false
+        enabled: false,
+        respectReducedMotion: false
     });
 
     assert.equal(config.enabled, false);
+    assert.equal(config.respectReducedMotion, false);
 });
