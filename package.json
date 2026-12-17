@@ -1,18 +1,19 @@
 {
     "name": "snowfall-extension",
     "version": "0.1.0",
-    "description": "A cutomizable, real-time snowfall browser extension built from scratch",
+    "description": "A customizable, real-time snowfall browser extension built from scratch.",
     "private": true,
     "type": "commonjs",
     "scripts": {
-        "test": "node --test tests/javascript/*test.js",
+        "test": "node --test tests/javascript/*.test.js",
         "test:config": "node --test tests/javascript/defaults.test.js",
         "test:physics": "node --test tests/javascript/physics.test.js",
         "test:renderer": "node --test tests/javascript/renderer.test.js",
         "test:popup": "node --test tests/javascript/popup.test.js",
-        "test:python": "python -m pytests tests/v",
+        "test:python": "python -m pytest tests/ -v",
         "test:all": "npm test && npm run test:python",
-        "check": "node -- check extension/defaults.js && node --check extension/physics.js && node --check extension/renderer.js && node --check extension/content.js && node --check extension/popup.js"
+        "check": "node --check extension/defaults.js && node --check extension/physics.js && node --check extension/renderer.js && node --check extension/content.js && node --check extension/popup.js",
+        "test:content": "node --test tests/javascript/content.test.js"
     },
     "keywords": [
         "snowfall",

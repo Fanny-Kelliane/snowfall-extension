@@ -222,6 +222,6 @@ def test_reset_configuration(config_manager):
 
 def test_missing_file_creates_defaults(config_manager):
     assert not config_manager.path.exists()
-    config = config_manager.path.exists()
+    config = config_manager.load()
     assert config ==  SnowfallConfig()
     assert config_manager.path.exists()

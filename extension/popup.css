@@ -1,0 +1,258 @@
+:root{
+    color-scheme: dark;
+
+    --background: #0e1728;
+    --surface: #162337;
+    --surface-hover: #1d3048;
+    --surface-active: #203b56;
+
+    --border: #2b3c53;
+    --border-active: #8bceff;
+
+    --text-primary: #eff6ff;
+    --text-secondary: #94a9c5;
+
+    --accent: #8bceff;
+    --accent-light: #d3edff;
+
+    --success: #86efac;
+    --danger: #fca5a5;
+    
+    --radius-small:6px;
+    --radius-medium: 10px;
+    --radius-large:14px;
+
+    --transition: 160ms ease;
+
+    --font-family:
+        -apple-system,
+        BlinkMacSysytemFont,
+        "Segoe UI",
+        sans-serif; 
+
+}
+
+* {box-sizing: border-box;
+
+}
+
+html {
+    margin:0;
+    padding: 0;
+}
+
+body{
+    width:360px;
+    max-height: 580 px;
+
+    margin: 0;
+    padding: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    font-family: var(--font-family);
+    font-size: 13px;
+    line-height: 1.5;
+
+    color: va(--text-primary);
+    background: radial-gradient(ellipse at top right, #20344d 0%, transparent 45%), var(--background);
+}
+
+button, input{font: inherit;
+}
+
+button,
+input,
+summary{
+        -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled{
+    opacity:disabled{
+        cursor: not-allowed;
+    };
+}
+h1,
+h2,
+h3,
+p{
+    margin:0;
+}
+[hidden]{
+    display: none !important;
+}
+.app{
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+    padding: 18px;
+}
+
+.section{
+    display: flex;
+    flex-direction: column;
+
+    gap:12px;
+}
+
+.section h2{
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.section h3{
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.app-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+.brand{
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    min-width: 0;
+}
+
+.brand-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+
+    font-size: 28px;
+    color: var(--accent);
+    background: linear-gradient(145deg, #294763, #192b40);
+    border: 1px solid #3b5671;
+    border-radius: var(--radius-large);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+.brand-text h1{
+    font-size: 21px;
+    font-weight: 700;
+
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+}
+.status-badge{
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+
+    color: var(--text-secondary);
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+}
+.status-badge.active{
+    color: var(--success);
+    background: rgba(134, 239, 172, 0.08);
+    background-color: rgba(134,239,172,0.2);
+}
+.status-badge.inactive{
+    color: var(--text-secondary);
+    background: var(--surface);
+}
+.status-badge.error{
+    color: var(--danger);
+    background: rgba(252,165,165,0.08);
+}
+.master-section {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+.switch-row{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+}
+.control-description{
+    display: flex;
+    flex-direction: column;
+    flex:1;
+    gap: 3px;
+
+}
+.control-hint{
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.switch-input{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.switch-track{
+    position: relative;
+    flex-shrink: 0;
+    width: 42px;
+    height: 24px;
+    background: #34465f;
+    border: 1px solid transparent;
+    border-radius: 20px;
+
+    transition: background var(--transition), border-color var(--transition);
+}
+.switch-track::after{
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform var(--transition);
+}
+.switch-input:checked + .switch-track{
+    background: var(--accent);
+}
+.switch-input:checked + .switch-track{
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.preset-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 8px;
+}
+
+.preset-button{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-height: 76px;
+    padding: 10px;
+    color: var()
+}
+

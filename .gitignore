@@ -8,7 +8,12 @@ __pycache__/
 .pytest_cache/
 
 # macOS system files
-.DS_store
+.DS_Store
 dist/
 *.json.bak
 .snowfall-*.tmp
+project_snapshot.txt
+node_modules/
+.coverage
+htmlcov/
+*.log
