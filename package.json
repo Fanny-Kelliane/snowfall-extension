@@ -13,7 +13,10 @@
         "test:python": "python -m pytest tests/ -v",
         "test:all": "npm test && npm run test:python",
         "check": "node --check extension/defaults.js && node --check extension/physics.js && node --check extension/renderer.js && node --check extension/content.js && node --check extension/popup.js",
-        "test:content": "node --test tests/javascript/content.test.js"
+        "test:content": "node --test tests/javascript/content.test.js",
+        "build": "python scripts/build.py",
+        "validate": "python scripts/validate.py",
+        "icons": "python scripts/generate_icons.py"
     },
     "keywords": [
         "snowfall",
