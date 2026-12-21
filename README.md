@@ -9,6 +9,31 @@ Originally developed as a Python and Pygame simulation,
 Snowy evolved into a browser-native extension using
 JavaScript and the HTML5 Canvas API.
 
+
+## Screenshots
+
+A preview of Snowy in action.
+
+### Preview 1
+
+![Snowy preview 1](store-assets/screenshots/snowy-1.png)
+
+### Preview 2
+
+![Snowy preview 2](store-assets/screenshots/snowy-2.png)
+
+### Preview 3
+
+![Snowy preview 3](store-assets/screenshots/snowy-3.png)
+
+### Preview 4
+
+![Snowy preview 4](store-assets/screenshots/snowy-4.png)
+
+### Preview 5
+
+![Snowy preview 5](store-assets/screenshots/snowy-5.png)
+
 ## Try Snowy in under two minutes
 
 No coding, terminal commands or additional software
