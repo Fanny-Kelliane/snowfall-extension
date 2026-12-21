@@ -25,7 +25,7 @@ def generate_icon(size):
     draw.rounded_rectangle(
         (0, 0, dimension - 1, dimension - 1),
         radius=int(dimension * 0.18),
-        fill="#b91c1c"
+        fill="#111111"
     )
 
     center = dimension / 2

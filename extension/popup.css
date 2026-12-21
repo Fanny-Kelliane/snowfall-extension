@@ -3,20 +3,20 @@
 
     --background: #ffffff;
     --surface: #ffffff;
-    --surface-hover: #fef2f2;
-    --surface-active: #fef2f2;
+    --surface-hover: #f5f5f5;
+    --surface-active: #f5f5f5;
 
     --border: #dedede;
-    --border-active: #b91c1c;
+    --border-active: #111111;
 
     --text-primary: #111111;
     --text-secondary: #666666;
 
-    --accent: #b91c1c;
-    --accent-light: #fecaca;
+    --accent: #111111;
+    --accent-light: #dedede;
 
     --success: #111111;
-    --danger: #b91c1c;
+    --danger: #111111;
     
     --radius-small:6px;
     --radius-medium: 10px;
@@ -56,7 +56,7 @@ body{
     line-height: 1.5;
 
     color: va(--text-primary);
-    background: radial-gradient(ellipse at top right, #20344d 0%, transparent 45%), var(--background);
+    background: radial-gradient(ellipse at top right, #313131 0%, transparent 45%), var(--background);
 }
 
 button, input{font: inherit;
@@ -140,10 +140,10 @@ p{
 
     font-size: 28px;
     color: var(--accent);
-    background: linear-gradient(145deg, #294763, #192b40);
-    border: 1px solid #3b5671;
+    background: linear-gradient(145deg, #414141, #282828);
+    border: 1px solid #515151;
     border-radius: var(--radius-large);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 .brand-text h1{
     font-size: 21px;
@@ -166,8 +166,8 @@ p{
 }
 .status-badge.active{
     color: var(--success);
-    background: rgba(134, 239, 172, 0.08);
-    background-color: rgba(134,239,172,0.2);
+    background: rgba(200, 200, 200, 0.08);
+    background-color: rgba(200, 200, 200, 0.2);
 }
 .status-badge.inactive{
     color: var(--text-secondary);
@@ -175,7 +175,7 @@ p{
 }
 .status-badge.error{
     color: var(--danger);
-    background: rgba(252,165,165,0.08);
+    background: rgba(191, 191, 191, 0.08);
 }
 .master-section {
     padding-bottom: 16px;
@@ -215,7 +215,7 @@ p{
     flex-shrink: 0;
     width: 42px;
     height: 24px;
-    background: #34465f;
+    background: #434343;
     border: 1px solid transparent;
     border-radius: 20px;
 
@@ -230,7 +230,7 @@ p{
     height: 18px;
     background: #ffffff;
     border-radius: 50%;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     transition: transform var(--transition);
 }
 .switch-input:checked + .switch-track{
@@ -265,7 +265,7 @@ p{
     color-scheme: light;
     --snowy-white: #ffffff;
     --snowy-black: #111111;
-    --snowy-red: #b91c1c;
+    --snowy-red: #111111;
     --snowy-border: #dedede;
 }
 
@@ -294,9 +294,9 @@ body,
 }
 
 .brand-icon {
-    background: #b91c1c;
+    background: #111111;
     color: #ffffff;
-    border-color: #b91c1c;
+    border-color: #111111;
     box-shadow: none;
 }
 
@@ -325,9 +325,9 @@ body,
 
 .status-badge,
 .status-badge.active {
-    background: #fef2f2;
-    color: #b91c1c;
-    border-color: #fecaca;
+    background: #f5f5f5;
+    color: #111111;
+    border-color: #dedede;
 }
 
 .status-badge.inactive {
@@ -337,9 +337,9 @@ body,
 }
 
 .status-badge.error {
-    background: #fef2f2;
-    color: #991b1b;
-    border-color: #fecaca;
+    background: #f5f5f5;
+    color: #111111;
+    border-color: #dedede;
 }
 
 .switch-track {
@@ -355,8 +355,8 @@ body,
 }
 
 .switch-input:checked + .switch-track {
-    background: #b91c1c;
-    border-color: #b91c1c;
+    background: #111111;
+    border-color: #111111;
 }
 
 .preset-button {
@@ -367,15 +367,15 @@ body,
 }
 
 .preset-button:hover {
-    background: #fef2f2;
-    color: #b91c1c;
-    border-color: #b91c1c;
+    background: #f5f5f5;
+    color: #111111;
+    border-color: #111111;
 }
 
 .preset-button[aria-pressed="true"] {
-    background: #b91c1c;
+    background: #111111;
     color: #ffffff;
-    border-color: #b91c1c;
+    border-color: #111111;
     box-shadow: none;
 }
 
@@ -385,27 +385,27 @@ body,
 }
 
 .control-header output {
-    background: #fef2f2;
-    color: #b91c1c;
-    border-color: #fecaca;
+    background: #f5f5f5;
+    color: #111111;
+    border-color: #dedede;
 }
 
 input[type="range"] {
-    accent-color: #b91c1c;
+    accent-color: #111111;
 }
 
 input[type="range"]::-webkit-slider-runnable-track {
     background: linear-gradient(
         to right,
-        #b91c1c 0%,
-        #b91c1c var(--progress, 0%),
+        #111111 0%,
+        #111111 var(--progress, 0%),
         #e5e5e5 var(--progress, 0%),
         #e5e5e5 100%
     );
 }
 
 input[type="range"]::-webkit-slider-thumb {
-    background: #b91c1c;
+    background: #111111;
     border-color: #ffffff;
     box-shadow: none;
 }
@@ -415,11 +415,11 @@ input[type="range"]::-moz-range-track {
 }
 
 input[type="range"]::-moz-range-progress {
-    background: #b91c1c;
+    background: #111111;
 }
 
 input[type="range"]::-moz-range-thumb {
-    background: #b91c1c;
+    background: #111111;
     border-color: #ffffff;
 }
 
@@ -435,14 +435,14 @@ input[type="color"] {
 .secondary-button,
 .domain-remove-button {
     background: #ffffff;
-    color: #b91c1c;
-    border-color: #b91c1c;
+    color: #111111;
+    border-color: #111111;
     box-shadow: none;
 }
 
 .secondary-button:hover,
 .domain-remove-button:hover {
-    background: #b91c1c;
+    background: #111111;
     color: #ffffff;
 }
 
@@ -457,7 +457,7 @@ input[type="color"] {
 }
 
 #domainInput:focus {
-    border-color: #b91c1c;
+    border-color: #111111;
 }
 
 .domain-list li {
@@ -467,15 +467,15 @@ input[type="color"] {
 
 .reset-button {
     background: #ffffff;
-    color: #b91c1c;
+    color: #111111;
     border-color: #dedede;
     box-shadow: none;
 }
 
 .reset-button:hover {
-    background: #fef2f2;
-    color: #991b1b;
-    border-color: #b91c1c;
+    background: #f5f5f5;
+    color: #111111;
+    border-color: #111111;
 }
 
 .feedback-message.success {
@@ -485,9 +485,9 @@ input[type="color"] {
 }
 
 .feedback-message.error {
-    background: #fef2f2;
-    color: #b91c1c;
-    border-color: #fecaca;
+    background: #f5f5f5;
+    color: #111111;
+    border-color: #dedede;
 }
 
 button:disabled,
@@ -499,12 +499,12 @@ input:disabled {
 button:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-    outline: 2px solid #b91c1c;
+    outline: 2px solid #111111;
     outline-offset: 3px;
 }
 
 .switch-input:focus-visible + .switch-track {
-    outline: 2px solid #b91c1c;
+    outline: 2px solid #111111;
     outline-offset: 3px;
 }
 
@@ -519,6 +519,121 @@ summary:focus-visible {
 ::-webkit-scrollbar-thumb {
     background: #cccccc;
     border-radius: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* Snowy monochrome theme */
+
+:root {
+    color-scheme: light;
+    --background: #ffffff;
+    --surface: #ffffff;
+    --surface-hover: #f5f5f5;
+    --surface-active: #eeeeee;
+    --border: #dedede;
+    --border-active: #111111;
+    --text-primary: #111111;
+    --text-secondary: #666666;
+    --accent: #111111;
+    --accent-light: #eeeeee;
+    --success: #111111;
+    --danger: #111111;
+}
+
+body,
+.app {
+    background: #ffffff;
+    color: #111111;
+}
+
+.brand-icon {
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+}
+
+.preset-button {
+    background: #ffffff;
+    color: #111111;
+    border-color: #dedede;
+}
+
+.preset-button:hover {
+    background: #f5f5f5;
+    color: #111111;
+    border-color: #111111;
+}
+
+.preset-button[aria-pressed="true"] {
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+}
+
+.switch-track {
+    background: #d4d4d4;
+}
+
+.switch-input:checked + .switch-track,
+input:checked + .switch-track {
+    background: #111111;
+    border-color: #111111;
+}
+
+input[type="range"] {
+    accent-color: #111111;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    background: #111111;
+    border-color: #ffffff;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    background: linear-gradient(
+        to right,
+        #111111 0%,
+        #111111 var(--progress, 0%),
+        #e5e5e5 var(--progress, 0%),
+        #e5e5e5 100%
+    );
+}
+
+.control-header output {
+    background: #f5f5f5;
+    color: #111111;
+    border-color: #dedede;
+}
+
+.secondary-button,
+.domain-remove-button {
+    background: #ffffff;
+    color: #111111;
+    border-color: #111111;
+}
+
+.secondary-button:hover,
+.domain-remove-button:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+.status-badge {
+    background: #f5f5f5;
+    color: #111111;
+    border-color: #dedede;
+}
+
+.reset-button {
+    color: #111111;
+}
+
+:focus-visible {
+    outline-color: #111111;
 }
 
 [hidden] {
