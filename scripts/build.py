@@ -23,7 +23,7 @@ def build():
 
     DIST.mkdir(parents=True, exist_ok=True)
 
-    destination = DIST / f"snowfall-v{version}.zip"
+    destination = DIST / f"snowy-v{version}.zip"
 
     print("\nBuilding distribution package...\n")
 

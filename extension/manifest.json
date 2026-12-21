@@ -1,14 +1,14 @@
 {
     "manifest_version": 3,
-    "name": "Snowfall",
+    "name": "Snowy",
     "version": "0.1.0",
-    "description": "Transform websites into customizable winter wonderlands with real-time Snowfall.",
+    "description": "A little winter, everywhere. Customizable, real-time snowfall for your browser.",
     "permissions": [
         "storage",
         "activeTab"
     ],
     "action": {
-        "default_title": "Snowfall",
+        "default_title": "Snowy",
         "default_popup": "popup.html",
         "default_icon": {
             "16": "icons/icon16.png",

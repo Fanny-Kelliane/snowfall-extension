@@ -1,7 +1,7 @@
 {
-    "name": "snowfall-extension",
+    "name": "snowy-extension",
     "version": "0.1.0",
-    "description": "A customizable, real-time snowfall browser extension built from scratch.",
+    "description": "A customizable real-time snowfall browser extension.",
     "private": true,
     "type": "commonjs",
     "scripts": {
