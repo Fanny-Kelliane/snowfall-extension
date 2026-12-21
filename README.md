@@ -24,15 +24,7 @@ A preview of Snowy in action.
 
 ### Preview 3
 
-![Snowy preview 3](store-assets/screenshots/snowy-3.png)
-
-### Preview 4
-
-![Snowy preview 4](store-assets/screenshots/snowy-4.png)
-
-### Preview 5
-
-![Snowy preview 5](store-assets/screenshots/snowy-5.png)
+![Snowy preview 3](store-assets/screenshots/snowy-4.png)
 
 ## Try Snowy in under two minutes
 
