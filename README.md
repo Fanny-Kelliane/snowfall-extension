@@ -21,5 +21,6 @@ To try it out:
 4. Turn on Developer mode.
 5. Click "Load unpacked" and select the unzipped folder.
 6. Open or refresh a website to see snow falling. Regarding privacy, settings are saved locally in the browser. Snowy doesn't send browsing data to external servers.
+<img width="1280" height="800" alt="snowy-4" src="https://github.com/user-attachments/assets/420bd5cc-5e5b-45c6-8a4a-750a89814991" />
 
 
